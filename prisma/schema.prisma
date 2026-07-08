@@ -1,0 +1,26 @@
+// Prisma schema for the Notice Board app
+// Docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Notice {
+  id          String   @id @default(cuid())
+  title       String
+  body        String
+  category    String   @default("General") // "Exam" | "Event" | "General"
+  priority    String   @default("Normal")  // "Normal" | "Urgent"
+  publishDate DateTime
+  imageUrl    String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([priority])
+  @@index([publishDate])
+}

@@ -62,7 +62,7 @@ export default function NoticeFormPage() {
       throw new Error(payload.message || "Could not save the notice.");
     }
 
-    router.push("/");
+    router.push(`/?status=${isEditMode ? "updated" : "created"}`);
   };
 
   return (

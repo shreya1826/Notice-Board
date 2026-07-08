@@ -1,3 +1,6 @@
+import { useState } from "react";
+import ConfirmDialog from "./ConfirmDialog";
+
 const CATEGORY_STYLES = {
   Exam: { bar: "bg-exam", pin: "bg-exam", label: "text-exam" },
   Event: { bar: "bg-event", pin: "bg-event", label: "text-event" },
@@ -19,14 +22,11 @@ function formatDate(value) {
 export default function NoticeCard({ notice, onEdit, onDelete }) {
   const styles = CATEGORY_STYLES[notice.category] || CATEGORY_STYLES.General;
   const isUrgent = notice.priority === "Urgent";
+  const [confirmOpen, setConfirmOpen] = useState(false);
 
-  const handleDelete = () => {
-    const confirmed = window.confirm(
-      `Delete "${notice.title}"? This can't be undone.`
-    );
-    if (confirmed) {
-      onDelete(notice.id);
-    }
+  const handleConfirmDelete = () => {
+    setConfirmOpen(false);
+    onDelete(notice.id);
   };
 
   return (
@@ -88,13 +88,23 @@ export default function NoticeCard({ notice, onEdit, onDelete }) {
           </button>
           <button
             type="button"
-            onClick={handleDelete}
+            onClick={() => setConfirmOpen(true)}
             className="flex-1 rounded-sm border border-urgent/30 px-3 py-2 font-body text-sm font-medium text-urgent transition hover:bg-urgent hover:text-white"
           >
             Delete
           </button>
         </div>
       </div>
+
+      <ConfirmDialog
+        open={confirmOpen}
+        title="Delete this notice?"
+        message={`"${notice.title}" will be permanently removed. This can't be undone.`}
+        confirmLabel="Delete"
+        cancelLabel="Cancel"
+        onConfirm={handleConfirmDelete}
+        onCancel={() => setConfirmOpen(false)}
+      />
     </article>
   );
 }

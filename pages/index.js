@@ -2,11 +2,13 @@ import Head from "next/head";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import NoticeCard from "../components/NoticeCard";
+import Toast from "../components/Toast";
 
 export default function Home() {
-  const [notices, setNotices] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+const [notices, setNotices] = useState([]);
+const [loading, setLoading] = useState(true);
+const [error, setError] = useState("");
+const [toast, setToast] = useState("");
 
   const loadNotices = async () => {
     setLoading(true);
@@ -23,26 +25,38 @@ export default function Home() {
     }
   };
 
-  useEffect(() => {
-    loadNotices();
-  }, []);
+useEffect(() => {
+  loadNotices();
 
-  const handleDelete = async (id) => {
-    const previous = notices;
-    setNotices((current) => current.filter((notice) => notice.id !== id));
-    try {
-      const response = await fetch(`/api/notices/${id}`, { method: "DELETE" });
-      if (!response.ok && response.status !== 204) {
-        throw new Error("Could not delete notice.");
-      }
-    } catch (err) {
-      setError(err.message);
-      setNotices(previous);
+  const params = new URLSearchParams(window.location.search);
+  const status = params.get("status");
+
+  if (status === "created") setToast("Notice added successfully.");
+  if (status === "updated") setToast("Notice edited successfully.");
+
+  if (status) {
+    window.history.replaceState({}, "", "/");
+  }
+}, []);
+
+const handleDelete = async (id) => {
+  const previous = notices;
+  setNotices((current) => current.filter((notice) => notice.id !== id));
+  try {
+    const response = await fetch(`/api/notices/${id}`, { method: "DELETE" });
+    if (!response.ok && response.status !== 204) {
+      throw new Error("Could not delete notice.");
     }
-  };
+    setToast("Notice deleted successfully.");
+  } catch (err) {
+    setError(err.message);
+    setNotices(previous);
+  }
+};
 
   return (
     <>
+    <Toast open={Boolean(toast)} message={toast} onClose={() => setToast("")} />
       <Head>
         <title>Notice Board</title>
         <meta

@@ -19,7 +19,7 @@
    ```bash
    npm run dev
    ```
-   Open `http://localhost:3000` in your browser. Data is saved to your real Neon database, so it persists across refreshes and restarts.
+   Open `http://localhost:3001` in your browser. Data is saved to your real Neon database, so it persists across refreshes and restarts.
 
 ## One thing I'd improve with more time
 
@@ -27,4 +27,4 @@ Add proper file/image uploads (e.g. via Cloudinary or Vercel Blob) instead of re
 
 ## Where and how AI was used
 
-I used Claude (Anthropic) to scaffold this project end-to-end: the Prisma schema, the API routes (`pages/api/notices/index.js` and `[id].js`) with server-side validation and the urgent-first `orderBy` logic, the shared create/edit form component, the notice card UI, and this README. I reviewed and tested the generated code locally against my own Neon database before deploying.
+I used Claude (Anthropic) as a coding assistant to scaffold the initial version of this project - the Prisma schema, the API routes with server-side validation, the shared create/edit form, and the notice card UI. From there, I reviewed the code, tested every CRUD operation locally against my own Neon database, and worked through issues as I found them - for example, I caught a case where a notice's priority wasn't being set correctly during editing and had it fixed. I set up the database, environment variables, and local dev environment myself, and handled the GitHub repository and Vercel deployment independently.
